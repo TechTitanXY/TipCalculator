@@ -1,184 +1,726 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* ========================================
+   Tip & Bill Split Calculator
+   Phil's Handy Apps
+   Mobile-First Design
+   ======================================== */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
+.tip-calculator-app {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #eff6ff;
+    --success-color: #166534;
+    --success-light: #ecfdf5;
+    --page-background: #f1f5f9;
+    --card-background: #ffffff;
+    --text-color: #1e293b;
+    --muted-color: #64748b;
+    --border-color: #cbd5e1;
+    width: 100%;
+    min-height: 100vh;
+    padding: 18px 12px 28px;
+    background: var(--page-background);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
+    line-height: 1.5;
+    text-align: left;
+    color-scheme: light;
+}
+
+    .tip-calculator-app,
+    .tip-calculator-app * {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   Application header
+   ======================================== */
+
+.calculator-header {
+    max-width: 1100px;
+    margin: 0 auto 18px;
+    text-align: center;
+}
+
+    .calculator-header h1 {
+        margin: 0 0 6px;
+        color: var(--text-color);
+        font-size: clamp(23px, 4vw, 34px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: normal;
+    }
+
+    .calculator-header p {
+        margin: 0;
+        color: var(--muted-color);
+        font-size: 14px;
+    }
+
+/* ========================================
+   Main calculator layout
+   ======================================== */
+
+.calculator-main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.calculator-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+}
+
+.calculator-inputs,
+.calculator-output {
+    min-width: 0;
+    padding: 16px;
+}
+
+.calculator-output {
+    background: #f8fafc;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ========================================
+   Shared form controls
+   ======================================== */
+
+.tip-calculator-app input,
+.tip-calculator-app select,
+.tip-calculator-app button {
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.25;
+}
+
+    .tip-calculator-app input[type="number"],
+    .tip-calculator-app select {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 9px 12px;
+        color: var(--text-color);
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 7px;
+        outline: none;
+    }
+
+        .tip-calculator-app input[type="number"]:focus,
+        .tip-calculator-app select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+    .tip-calculator-app input::placeholder {
+        color: #94a3b8;
+    }
+
+    .tip-calculator-app input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+        flex-shrink: 0;
+        cursor: pointer;
+        accent-color: var(--primary-color);
+    }
+
+.tip-calculator-app button {
+    min-height: 44px;
+    padding: 9px 12px;
+    color: var(--text-color);
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .tip-calculator-app button:focus-visible,
+    .tip-calculator-app input[type="checkbox"]:focus-visible {
+        outline: 3px solid var(--primary-color);
+        outline-offset: 3px;
+    }
+
+    .tip-calculator-app button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+.field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* ========================================
+   Bill amount
+   ======================================== */
+
+.bill-section {
+    margin-bottom: 14px;
+}
+
+.tip-calculator-app .bill-amount-input {
+    min-height: 50px;
+    font-size: 24px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Discount and Sales Tax
+   ======================================== */
+
+.adjustment-section {
+    padding: 10px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.adjustment-checkbox {
     display: flex;
-    padding: 6px 12px;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 28px;
+    cursor: pointer;
+}
+
+.adjustment-hint {
+    color: var(--muted-color);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.adjustment-controls {
+    display: flex;
     align-items: center;
     gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
+    margin-top: 8px;
+    padding-left: 29px;
+}
 
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
+.adjustment-value {
+    flex: 1;
+}
 
-  @media (max-width: 1024px) {
-    margin-top: 20px;
+.amount-mode-buttons {
+    display: flex;
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.tip-calculator-app .amount-mode-button {
+    width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    border: none;
+    border-radius: 0;
+    font-size: 17px;
+}
+
+    .tip-calculator-app
+    .amount-mode-button + .amount-mode-button {
+        border-left: 1px solid var(--border-color);
+    }
+
+    .tip-calculator-app .amount-mode-button.selected {
+        color: #ffffff;
+        background: var(--primary-color);
+    }
+
+/* ========================================
+   Tip percentage and preferences
+   ======================================== */
+
+.tip-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 40%);
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+    .tip-section > .field-label {
+        margin-bottom: 0;
+    }
+
+.tip-calculator-app .tip-percentage-select {
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.custom-tip-controls {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+}
+
+.tip-preferences {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.tip-preference-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 28px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ========================================
+   Bill splitter
+   ======================================== */
+
+.bill-splitter-section {
+    display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-color);
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+    .bill-splitter-section > .field-label {
+        margin-bottom: 0;
+    }
+
+.bill-splitter-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.ticks {
-  position: relative;
-  width: 100%;
+.tip-calculator-app .splitter-button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--primary-color);
+    background: var(--primary-light);
+    font-size: 24px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
+.tip-calculator-app .splitter-value {
+    width: 60px;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.splitter-value::-webkit-inner-spin-button,
+.splitter-value::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.splitter-unit {
+    margin-left: 2px;
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+/* ========================================
+   Clear and reset buttons
+   ======================================== */
+
+.calculator-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 6px;
+}
+
+    .calculator-actions button {
+        min-width: 0;
+        padding: 9px 6px;
+        font-size: 13px;
+    }
+
+.tip-calculator-app .clear-bill-button {
+    color: #ffffff;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.tip-calculator-app .reset-preferences-button {
+    color: var(--muted-color);
+    background: #ffffff;
+}
+
+@media (hover: hover) {
+    .tip-calculator-app
+    .clear-bill-button:hover {
+        background: var(--primary-hover);
+    }
+
+    .tip-calculator-app
+    .reset-preferences-button:hover {
+        background: #f1f5f9;
+    }
+
+    .tip-calculator-app
+    .amount-mode-button:not(.selected):hover {
+        background: var(--primary-light);
+    }
+
+    .tip-calculator-app
+    .splitter-button:not(:disabled):hover {
+        background: #dbeafe;
+    }
+}
+
+/* ========================================
+   Calculation messages
+   ======================================== */
+
+.calculation-message {
+    padding: 12px 8px;
+    color: var(--muted-color);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ========================================
+   Calculation results
+   ======================================== */
+
+.results-heading {
+    margin: 0 0 10px;
+    color: var(--text-color);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+.results-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 12px;
+}
+
+.result-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+    .result-row span:last-child {
+        text-align: right;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+.discount-savings {
+    color: var(--success-color);
+}
+
+.adjusted-bill {
+    font-weight: 700;
+}
+
+.tip-basis {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* ========================================
+   Primary results
+
+   Side-by-side layout on mobile and desktop
+   ======================================== */
+
+.primary-results {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+}
+
+.primary-result {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.tip-result {
+    background: var(--primary-light);
+    border-color: #bfdbfe;
+    color: #1e40af;
+}
+
+.total-result {
+    background: var(--success-light);
+    border-color: #a7f3d0;
+    color: var(--success-color);
+}
+
+.primary-result-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.primary-result-value {
+    font-size: clamp(22px, 6vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Payment per person
+   ======================================== */
+
+.split-results {
+    margin-top: 12px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.split-results-heading {
+    margin: 0 0 6px;
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+.split-result-value {
+    color: var(--primary-color);
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.split-details {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+}
+
+    .split-details p {
+        margin: 3px 0;
+        font-size: 14px;
+    }
+
+.split-summary {
+    margin-top: 6px;
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+/* ========================================
+   About and SEO section
+   ======================================== */
+
+.about-tip-calculator {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+    .about-tip-calculator h2 {
+        margin: 0 0 12px;
+        color: var(--text-color);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: normal;
+    }
+
+    .about-tip-calculator p {
+        margin: 0 0 12px;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .about-tip-calculator .copyright {
+        margin: 18px 0 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+        color: var(--muted-color);
+        font-size: 13px;
+        text-align: center;
+    }
+
+/* ========================================
+   Small mobile screens
+   ======================================== */
+
+@media (max-width: 420px) {
+    .tip-calculator-app {
+        padding: 12px 8px 24px;
+    }
+
+    .calculator-header {
+        margin-bottom: 14px;
+    }
+
+        .calculator-header p {
+            font-size: 13px;
+        }
+
+    .calculator-inputs,
+    .calculator-output {
+        padding: 12px;
+    }
+
+    .adjustment-controls {
+        padding-left: 0;
+    }
+
+    .primary-result {
+        padding: 10px 6px;
+    }
+
+    .primary-result-label {
+        font-size: 12px;
+    }
+
+    .about-tip-calculator {
+        padding: 16px;
+    }
+
+        .about-tip-calculator h2 {
+            font-size: 18px;
+        }
+}
+
+/* ========================================
+   Very narrow mobile screens
+   ======================================== */
+
+@media (max-width: 350px) {
+    .primary-result-value {
+        font-size: 21px;
+    }
+
+    .calculator-actions button {
+        font-size: 12px;
+    }
+
+    .adjustment-hint {
+        font-size: 12px;
+    }
+
+    .splitter-unit {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   Desktop layout
+
+   Inputs on left, results on right
+   ======================================== */
+
+@media (min-width: 800px) {
+    .tip-calculator-app {
+        padding: 32px 24px 40px;
+    }
+
+    .calculator-header {
+        margin-bottom: 24px;
+    }
+
+        .calculator-header p {
+            font-size: 15px;
+        }
+
+    .calculator-card {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .calculator-inputs,
+    .calculator-output {
+        padding: 28px;
+    }
+
+    .calculator-output {
+        border-top: none;
+        border-left: 1px solid var(--border-color);
+    }
+
+    .bill-section {
+        margin-bottom: 20px;
+    }
+
+    .adjustment-section {
+        padding: 14px 0;
+    }
+
+    .tip-section,
+    .bill-splitter-section {
+        padding: 16px 0;
+    }
+
+    .results-heading {
+        margin-bottom: 18px;
+        font-size: 21px;
+    }
+
+    .result-row {
+        padding: 8px 0;
+    }
+
+    .results-breakdown {
+        margin-bottom: 18px;
+    }
+
+    .primary-results {
+        gap: 12px;
+    }
+
+    .primary-result {
+        padding: 16px 12px;
+    }
+
+    .primary-result-label {
+        font-size: 14px;
+    }
+
+    .calculator-actions button {
+        font-size: 14px;
+    }
+
+    .about-tip-calculator {
+        padding: 24px;
+    }
 }
