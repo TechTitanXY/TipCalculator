@@ -87,12 +87,6 @@ export default function BillSplitter({
                 >
                     +
                 </button>
-
-                <span className="splitter-unit">
-                    {numberOfPeople === 1
-                        ? "Person"
-                        : "People"}
-                </span>
             </div>
         </section>
     );

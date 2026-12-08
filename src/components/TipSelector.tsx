@@ -32,6 +32,10 @@ export default function TipSelector({
     onTipBeforeDiscountChange,
     onTipIncludeSalesTaxChange
 }: TipSelectorProps) {
+    const activePreferenceCount =
+        Number(discountEnabled && tipBeforeDiscount) +
+        Number(salesTaxEnabled && tipIncludeSalesTax);
+
     return (
         <section className="tip-section">
             <label
@@ -89,43 +93,57 @@ export default function TipSelector({
             )}
 
             {(discountEnabled || salesTaxEnabled) && (
-                <div className="tip-preferences">
-                    {discountEnabled && (
-                        <label className="tip-preference-checkbox">
-                            <input
-                                type="checkbox"
-                                checked={tipBeforeDiscount}
-                                onChange={(event) =>
-                                    onTipBeforeDiscountChange(
-                                        event.target.checked
-                                    )
-                                }
-                            />
+                <details className="tip-preferences-details">
+                    <summary className="tip-preferences-summary">
+                        <span>
+                            Tip Calculation Preferences
+                        </span>
 
-                            <span>
-                                Calculate tip before discount
+                        {activePreferenceCount > 0 && (
+                            <span className="active-preferences-indicator">
+                                {activePreferenceCount} active
                             </span>
-                        </label>
-                    )}
+                        )}
+                    </summary>
 
-                    {salesTaxEnabled && (
-                        <label className="tip-preference-checkbox">
-                            <input
-                                type="checkbox"
-                                checked={tipIncludeSalesTax}
-                                onChange={(event) =>
-                                    onTipIncludeSalesTaxChange(
-                                        event.target.checked
-                                    )
-                                }
-                            />
+                    <div className="tip-preferences">
+                        {discountEnabled && (
+                            <label className="tip-preference-checkbox">
+                                <input
+                                    type="checkbox"
+                                    checked={tipBeforeDiscount}
+                                    onChange={(event) =>
+                                        onTipBeforeDiscountChange(
+                                            event.target.checked
+                                        )
+                                    }
+                                />
 
-                            <span>
-                                Include sales tax in calculating tip
-                            </span>
-                        </label>
-                    )}
-                </div>
+                                <span>
+                                    Calculate tip before discount
+                                </span>
+                            </label>
+                        )}
+
+                        {salesTaxEnabled && (
+                            <label className="tip-preference-checkbox">
+                                <input
+                                    type="checkbox"
+                                    checked={tipIncludeSalesTax}
+                                    onChange={(event) =>
+                                        onTipIncludeSalesTaxChange(
+                                            event.target.checked
+                                        )
+                                    }
+                                />
+
+                                <span>
+                                    Include sales tax in calculating tip
+                                </span>
+                            </label>
+                        )}
+                    </div>
+                </details>
             )}
         </section>
     );

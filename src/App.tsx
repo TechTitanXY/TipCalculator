@@ -494,23 +494,6 @@ function App() {
                             }
                         />
 
-                        <div className="calculator-actions">
-                            <button
-                                type="button"
-                                className="clear-bill-button"
-                                onClick={clearBill}
-                            >
-                                Clear Bill
-                            </button>
-
-                            <button
-                                type="button"
-                                className="reset-preferences-button"
-                                onClick={resetPreferences}
-                            >
-                                Reset Preferences
-                            </button>
-                        </div>
                     </div>
 
                     <div className="calculator-output">
@@ -533,6 +516,23 @@ function App() {
                                 tipPercentage={tipPercentage}
                             />
                         )}
+                    </div>
+                    <div className="calculator-actions">
+                        <button
+                            type="button"
+                            className="clear-bill-button"
+                            onClick={clearBill}
+                        >
+                            Clear Bill
+                        </button>
+
+                        <button
+                            type="button"
+                            className="reset-preferences-button"
+                            onClick={resetPreferences}
+                        >
+                            Reset Preferences
+                        </button>
                     </div>
                 </div>
 

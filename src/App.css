@@ -724,3 +724,366 @@
         padding: 24px;
     }
 }
+
+/* ========================================
+   Phase 2 - Compact Calculator Layout
+   ======================================== */
+
+/* ========================================
+   Collapsible tip calculation preferences
+   ======================================== */
+
+.tip-preferences-details {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.tip-preferences-summary,
+.calculation-details-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 0;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+    .tip-preferences-summary::-webkit-details-marker,
+    .calculation-details-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .tip-preferences-summary::before,
+    .calculation-details-summary::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        margin-right: 3px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(-45deg);
+        transition: transform 0.15s ease;
+        flex-shrink: 0;
+    }
+
+.tip-preferences-details[open] > .tip-preferences-summary::before,
+.calculation-details[open] > .calculation-details-summary::before {
+    transform: rotate(45deg);
+}
+
+.tip-preferences-summary:focus-visible,
+.calculation-details-summary:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.active-preferences-indicator {
+    margin-left: auto;
+    padding: 2px 6px;
+    color: var(--primary-color);
+    background: var(--primary-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.tip-preferences-details .tip-preferences {
+    margin-top: 6px;
+    padding-left: 4px;
+}
+
+/* ========================================
+   Collapsible calculation details
+   ======================================== */
+
+.calculation-details {
+    margin-top: 8px;
+}
+
+    .calculation-details .details-open-label {
+        display: none;
+    }
+
+    .calculation-details[open] .details-closed-label {
+        display: none;
+    }
+
+    .calculation-details[open] .details-open-label {
+        display: inline;
+    }
+
+    .calculation-details .results-breakdown {
+        margin-top: 4px;
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   Discount summary
+   ======================================== */
+
+.discount-summary {
+    margin-bottom: 8px;
+    padding-top: 0;
+    padding-bottom: 6px;
+    border-bottom: none;
+    font-weight: 600;
+}
+
+/* ========================================
+   Relocated action buttons
+   ======================================== */
+
+.calculator-card > .calculator-actions {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--card-background);
+    border-top: 1px solid var(--border-color);
+}
+
+/* ========================================
+   Compact mobile layout
+   ======================================== */
+
+@media (max-width: 799px) {
+
+    .tip-calculator-app {
+        padding: 10px 8px 24px;
+        line-height: 1.4;
+    }
+
+    /* Compact application header */
+
+    .calculator-header {
+        margin-bottom: 12px;
+    }
+
+        .calculator-header h1 {
+            margin: 0;
+            font-size: clamp(20px, 5.5vw, 27px);
+        }
+
+        .calculator-header p {
+            display: none;
+        }
+
+    /* Compact calculator panels */
+
+    .calculator-inputs,
+    .calculator-output {
+        padding: 12px;
+    }
+
+    /* Bill amount: single-row layout */
+
+    .bill-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+        .bill-section > .field-label {
+            margin-bottom: 0;
+        }
+
+    .tip-calculator-app .bill-amount-input {
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 22px;
+        text-align: right;
+    }
+
+    /* Compact discount and sales tax */
+
+    .adjustment-section {
+        padding: 6px 0;
+    }
+
+    .adjustment-checkbox {
+        align-items: center;
+        min-height: 30px;
+    }
+
+    .adjustment-controls {
+        margin-top: 4px;
+        padding-left: 0;
+    }
+
+    /* Tip percentage and preferences */
+
+    .tip-section {
+        gap: 4px 8px;
+        padding: 8px 0;
+    }
+
+    .tip-preferences-summary,
+    .calculation-details-summary {
+        font-size: 13px;
+    }
+
+    .tip-preference-checkbox {
+        min-height: 32px;
+    }
+
+    /* Bill splitter: single-row layout */
+
+    .bill-splitter-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 0 0;
+    }
+
+    .bill-splitter-controls {
+        gap: 4px;
+    }
+
+    .tip-calculator-app input.splitter-value {
+        width: 52px;
+        flex: 0 0 52px;
+    }
+
+    /* Retain accessible results heading
+       without consuming screen space */
+
+    .results-heading {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Primary results */
+
+    .primary-results {
+        gap: 8px;
+    }
+
+    .primary-result {
+        gap: 3px;
+        padding: 10px 6px;
+    }
+
+    .primary-result-value {
+        font-size: clamp(22px, 6vw, 30px);
+    }
+
+    /* Compact payment-per-person panel */
+
+    .split-results {
+        margin-top: 8px;
+        padding: 8px;
+    }
+
+    .split-results-heading {
+        margin-bottom: 3px;
+        font-size: 14px;
+    }
+
+    .split-result-value {
+        font-size: 22px;
+    }
+
+    .split-details {
+        margin-top: 4px;
+        padding-top: 4px;
+    }
+
+        .split-details p {
+            margin: 2px 0;
+            font-size: 13px;
+        }
+
+    /* Calculation details */
+
+    .calculation-details {
+        margin-top: 4px;
+    }
+
+    .result-row {
+        padding: 5px 0;
+    }
+
+    .discount-summary {
+        padding-top: 0;
+        margin-bottom: 6px;
+    }
+
+    /* Action buttons below results */
+
+    .calculator-card > .calculator-actions {
+        padding: 8px 12px 12px;
+    }
+
+    /* About section remains scroll-to */
+
+    .about-tip-calculator {
+        margin-top: 18px;
+    }
+}
+
+/* ========================================
+   Very narrow mobile screens
+   ======================================== */
+
+@media (max-width: 350px) {
+
+    .tip-calculator-app {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .calculator-inputs,
+    .calculator-output {
+        padding: 10px;
+    }
+
+    .tip-preferences-summary,
+    .calculation-details-summary {
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    .active-preferences-indicator {
+        padding: 2px 4px;
+        font-size: 10px;
+    }
+
+    .primary-result-value {
+        font-size: 22px;
+    }
+
+    .calculator-card > .calculator-actions {
+        padding: 8px 10px 10px;
+    }
+}
+
+/* ========================================
+   Desktop action button alignment
+   ======================================== */
+
+@media (min-width: 800px) {
+
+    .calculator-card > .calculator-actions {
+        padding: 16px 28px;
+    }
+
+        .calculator-card > .calculator-actions button {
+            width: 100%;
+            max-width: 240px;
+            justify-self: center;
+        }
+}
