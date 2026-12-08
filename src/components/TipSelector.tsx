@@ -53,6 +53,10 @@ export default function TipSelector({
                     onSelectedTipChange(event.target.value)
                 }
             >
+                <option value="custom">
+                    Custom...
+                </option>
+
                 {tipPercentages.map((percentage) => (
                     <option
                         key={percentage}
@@ -61,10 +65,6 @@ export default function TipSelector({
                         {percentage}%
                     </option>
                 ))}
-
-                <option value="custom">
-                    Custom...
-                </option>
             </select>
 
             {selectedTip === "custom" && (
