@@ -1124,3 +1124,101 @@
         font-size: 16px;
     }
 }
+
+/* ========================================
+   Phase 4 - PHA Site Navigation
+   ======================================== */
+
+.handy-apps-nav {
+    max-width: 1100px;
+    margin: 0 auto 12px;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+    .handy-apps-nav a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--primary-color);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+        .handy-apps-nav a:hover {
+            color: var(--primary-hover);
+        }
+
+        .handy-apps-nav a:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
+.parent-site-icon {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
+/* ========================================
+   ACP Footer Navigation
+   ======================================== */
+
+.app-footer {
+    max-width: 1100px;
+    margin: 24px auto 0;
+    padding: 16px 12px 0;
+    border-top: 1px solid #dddddd;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+    .app-footer nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .app-footer a {
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+
+        .app-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .app-footer a:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
+/* Compact mobile navigation */
+
+@media (max-width: 799px) {
+
+    .handy-apps-nav {
+        margin-bottom: 8px;
+    }
+
+        .handy-apps-nav a {
+            gap: 8px;
+        }
+
+    .parent-site-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .app-footer {
+        margin-top: 18px;
+        padding: 12px 4px 0;
+        font-size: 13px;
+    }
+
+        .app-footer nav {
+            gap: 8px;
+        }
+}

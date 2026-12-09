@@ -411,6 +411,23 @@ function App() {
 
     return (
         <div className="tip-calculator-app">
+            <nav
+                className="handy-apps-nav"
+                aria-label="Site navigation"
+            >
+                <a
+                    href="https://philshandyapps.phillipgaley.com/"
+                    aria-label="Phil's Handy Apps Home"
+                >
+                    <img
+                        src={`${import.meta.env.BASE_URL}pha-home-icon.png`}
+                        alt=""
+                        className="parent-site-icon"
+                    />
+                    <span>Phil&apos;s Handy Apps</span>
+                </a>
+            </nav>
+
             <header className="calculator-header">
                 <h1>Tip &amp; Bill Split Calculator</h1>
 
@@ -599,6 +616,26 @@ function App() {
 
                 <AboutTipCalculator />
             </main>
+
+            <footer className="app-footer">
+                <nav aria-label="Footer navigation">
+                    <a href="https://phillipgaley.com/about">
+                        About
+                    </a>
+
+                    <span aria-hidden="true">|</span>
+
+                    <a href="https://phillipgaley.com/contact-us">
+                        Contact Us
+                    </a>
+
+                    <span aria-hidden="true">|</span>
+
+                    <a href="https://phillipgaley.com/privacy-policy">
+                        Privacy Policy
+                    </a>
+                </nav>
+            </footer>
         </div>
     );
 }

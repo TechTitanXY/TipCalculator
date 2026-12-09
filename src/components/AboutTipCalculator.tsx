@@ -5,22 +5,23 @@ export default function AboutTipCalculator() {
 
             <p>
                 Tip &amp; Bill Split Calculator is a free online
-                calculator for determining restaurant tips,
-                calculating total payments, and splitting bills
-                between multiple people. Choose any whole-number
-                tip percentage from 10% through 25%, or enter
-                your own custom percentage.
+                restaurant tip calculator with discount and sales
+                tax adjustments. Calculate tips before or after
+                discounts, include or exclude sales tax when
+                calculating tips, and split restaurant bills
+                accurately between multiple people. Choose any
+                whole-number tip percentage from 10% through 25%,
+                or enter your own custom percentage.
             </p>
 
             <p>
-                Optional discount and sales tax adjustments
-                allow you to calculate tips more accurately.
-                Enter membership discounts, senior discounts,
-                promotional coupons, and sales tax as either
-                percentages or fixed dollar amounts. Choose
-                whether to calculate your tip before or after
-                discounts and whether to include sales tax
-                in the tip calculation.
+                Whether you are using a membership discount,
+                senior discount, promotional coupon, or special
+                restaurant offer, this calculator helps you
+                determine your adjusted bill, tip, and total
+                payment. Enter discounts and sales tax as either
+                percentages or fixed dollar amounts, and customize
+                your tip calculation to suit your preferences.
             </p>
 
             <p>
