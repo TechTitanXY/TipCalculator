@@ -78,11 +78,9 @@ export default function TipSelector({
 
                     <input
                         id="custom-tip"
-                        type="number"
+                        type="text"
                         className="custom-tip-value"
                         inputMode="decimal"
-                        min="0"
-                        step="0.01"
                         value={customTip}
                         placeholder="0.00"
                         onChange={(event) =>

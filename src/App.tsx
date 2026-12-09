@@ -13,6 +13,8 @@ import type { AmountMode } from "./utils/calculations";
 import "./App.css";
 
 const storageKey = "pha.tipcalculator.preferences.v1";
+const maxBillAmount = 999_999.99;
+const maxTotalAmount = 999_999_999.99;
 
 interface Preferences {
     discountEnabled: boolean;
@@ -81,10 +83,7 @@ function restoreNumericString(
         return "";
     }
 
-    const numericValue = Number(value);
-
-    return Number.isFinite(numericValue) &&
-        numericValue >= 0
+    return isValidAmount(value)
         ? value
         : fallback;
 }
@@ -174,9 +173,15 @@ function toNumber(value: string): number {
         : 0;
 }
 
+function isDecimalInput(value: string): boolean {
+    return /^\d*(?:\.\d*)?$/.test(value);
+}
+
 function isValidAmount(value: string): boolean {
     return (
-        value.trim() !== "" &&
+        isDecimalInput(value) &&
+        value !== "" &&
+        value !== "." &&
         Number.isFinite(Number(value)) &&
         Number(value) >= 0
     );
@@ -245,6 +250,10 @@ function App() {
     );
 
     function handleDiscountValueChange(value: string) {
+        if (!isDecimalInput(value)) {
+            return;
+        }
+
         if (preferences.discountMode === "percent") {
             updatePreference(
                 "discountPercentage",
@@ -256,6 +265,10 @@ function App() {
     }
 
     function handleSalesTaxValueChange(value: string) {
+        if (!isDecimalInput(value)) {
+            return;
+        }
+
         if (preferences.salesTaxMode === "percent") {
             updatePreference(
                 "salesTaxPercentage",
@@ -266,6 +279,7 @@ function App() {
         }
     }
 
+
     // Validate active inputs.
 
     let validationMessage = "";
@@ -273,6 +287,11 @@ function App() {
     if (!isValidAmount(billAmount)) {
         validationMessage =
             "Enter your bill amount to begin.";
+    } else if (
+        toNumber(billAmount) > maxBillAmount
+    ) {
+        validationMessage =
+            "Bill amount cannot exceed $999,999.99.";
     } else if (
         preferences.discountEnabled &&
         !isValidAmount(discountValue)
@@ -294,6 +313,13 @@ function App() {
             "Enter the sales tax amount.";
     } else if (
         preferences.salesTaxEnabled &&
+        preferences.salesTaxMode === "percent" &&
+        toNumber(salesTaxValue) > 100
+    ) {
+        validationMessage =
+            "The sales tax percentage cannot exceed 100%.";
+    } else if (
+        preferences.salesTaxEnabled &&
         preferences.salesTaxMode === "dollar" &&
         toNumber(salesTaxValue) > toNumber(billAmount)
     ) {
@@ -307,31 +333,64 @@ function App() {
             "Enter your custom tip percentage.";
     }
 
-    // Calculate results automatically.
+    // Calculate results only when inputs are valid.
 
-    const result = calculateBill({
-        billAmount: toNumber(billAmount),
+    const result = validationMessage
+        ? null
+        : calculateBill({
+            billAmount: toNumber(billAmount),
 
-        discountEnabled: preferences.discountEnabled,
-        discountMode: preferences.discountMode,
-        discountValue: toNumber(discountValue),
+            discountEnabled: preferences.discountEnabled,
+            discountMode: preferences.discountMode,
+            discountValue: toNumber(discountValue),
 
-        salesTaxEnabled: preferences.salesTaxEnabled,
-        salesTaxMode: preferences.salesTaxMode,
-        salesTaxValue: toNumber(salesTaxValue),
+            salesTaxEnabled: preferences.salesTaxEnabled,
+            salesTaxMode: preferences.salesTaxMode,
+            salesTaxValue: toNumber(salesTaxValue),
 
-        tipPercentage,
+            tipPercentage,
 
-        tipBeforeDiscount:
-            preferences.discountEnabled &&
-            preferences.tipBeforeDiscount,
+            tipBeforeDiscount:
+                preferences.discountEnabled &&
+                preferences.tipBeforeDiscount,
 
-        tipIncludeSalesTax:
-            preferences.salesTaxEnabled &&
-            preferences.tipIncludeSalesTax,
+            tipIncludeSalesTax:
+                preferences.salesTaxEnabled &&
+                preferences.tipIncludeSalesTax,
 
-        numberOfPeople
-    });
+            numberOfPeople
+        });
+
+    // Validate fixed-dollar discounts against
+    // the original pre-tax subtotal.
+
+    if (
+        result &&
+        preferences.discountEnabled &&
+        preferences.discountMode === "dollar" &&
+        toNumber(discountValue) > result.originalSubtotal
+    ) {
+        validationMessage =
+            "Discount cannot exceed the pre-tax bill amount.";
+    }
+
+    // Protect against numerical overflow
+    // and excessively large payment amounts.
+
+    if (
+        result &&
+        !validationMessage &&
+        (
+            !Number.isFinite(result.totalAmount) ||
+            !Number.isSafeInteger(
+                Math.round(result.totalAmount * 100)
+            ) ||
+            result.totalAmount > maxTotalAmount
+        )
+    ) {
+        validationMessage =
+            "The calculated payment amount is too large.";
+    }
 
     // Clear transaction-specific values only.
 
@@ -374,21 +433,21 @@ function App() {
 
                             <input
                                 id="bill-amount"
-                                type="number"
+                                type="text"
                                 className="bill-amount-input"
                                 inputMode="decimal"
-                                min="0"
-                                step="0.01"
                                 value={billAmount}
                                 placeholder="0.00"
                                 onFocus={(event) =>
                                     event.target.select()
                                 }
-                                onChange={(event) =>
-                                    setBillAmount(
-                                        event.target.value
-                                    )
-                                }
+                                onChange={(event) => {
+                                    const value = event.target.value;
+
+                                    if (isDecimalInput(value)) {
+                                        setBillAmount(value);
+                                    }
+                                }}
                             />
                         </section>
 
@@ -467,12 +526,14 @@ function App() {
                                     value
                                 )
                             }
-                            onCustomTipChange={(value) =>
-                                updatePreference(
-                                    "customTip",
-                                    value
-                                )
-                            }
+                            onCustomTipChange={(value) => {
+                                if (isDecimalInput(value)) {
+                                    updatePreference(
+                                        "customTip",
+                                        value
+                                    );
+                                }
+                            }}
                             onTipBeforeDiscountChange={(value) =>
                                 updatePreference(
                                     "tipBeforeDiscount",
@@ -497,7 +558,7 @@ function App() {
                     </div>
 
                     <div className="calculator-output">
-                        {validationMessage ? (
+                        {validationMessage !== "" || result === null ? (
                             <div
                                 className="calculation-message"
                                 role="status"

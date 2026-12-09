@@ -40,12 +40,9 @@ export default function DiscountInput({
             {enabled && (
                 <div className="adjustment-controls">
                     <input
-                        type="number"
+                        type="text"
                         className="adjustment-value"
                         inputMode="decimal"
-                        min="0"
-                        max={mode === "percent" ? 100 : undefined}
-                        step="0.01"
                         value={value}
                         placeholder="0.00"
                         aria-label={
