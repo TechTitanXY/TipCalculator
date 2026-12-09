@@ -1074,12 +1074,41 @@
 }
 
 /* ========================================
-   Desktop action button alignment
+   Phase 3 - Desktop Layout Refinements
    ======================================== */
 
 @media (min-width: 800px) {
 
+    /* Bill amount: single-row layout */
+
+    .bill-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
+        align-items: center;
+        gap: 12px;
+    }
+
+        .bill-section > .field-label {
+            margin-bottom: 0;
+        }
+
+    .tip-calculator-app .bill-amount-input {
+        text-align: right;
+    }
+
+    /* Center inactive results and validation messages */
+
+    .calculator-output:has(> .calculation-message:only-child) {
+        display: grid;
+        place-items: center;
+    }
+
+    /* Center and group action buttons */
+
     .calculator-card > .calculator-actions {
+        grid-template-columns: repeat(2, minmax(0, 240px));
+        justify-content: center;
+        gap: 16px;
         padding: 16px 28px;
     }
 
@@ -1088,4 +1117,10 @@
             max-width: 240px;
             justify-self: center;
         }
+
+    /* Improve About section readability */
+
+    .about-tip-calculator p {
+        font-size: 16px;
+    }
 }
