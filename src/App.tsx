@@ -468,31 +468,6 @@ function App() {
                             />
                         </section>
 
-                        <DiscountInput
-                            enabled={
-                                preferences.discountEnabled
-                            }
-                            mode={
-                                preferences.discountMode
-                            }
-                            value={discountValue}
-                            onEnabledChange={(value) =>
-                                updatePreference(
-                                    "discountEnabled",
-                                    value
-                                )
-                            }
-                            onModeChange={(value) =>
-                                updatePreference(
-                                    "discountMode",
-                                    value
-                                )
-                            }
-                            onValueChange={
-                                handleDiscountValueChange
-                            }
-                        />
-
                         <SalesTaxInput
                             enabled={
                                 preferences.salesTaxEnabled
@@ -515,6 +490,31 @@ function App() {
                             }
                             onValueChange={
                                 handleSalesTaxValueChange
+                            }
+                        />
+
+                        <DiscountInput
+                            enabled={
+                                preferences.discountEnabled
+                            }
+                            mode={
+                                preferences.discountMode
+                            }
+                            value={discountValue}
+                            onEnabledChange={(value) =>
+                                updatePreference(
+                                    "discountEnabled",
+                                    value
+                                )
+                            }
+                            onModeChange={(value) =>
+                                updatePreference(
+                                    "discountMode",
+                                    value
+                                )
+                            }
+                            onValueChange={
+                                handleDiscountValueChange
                             }
                         />
 

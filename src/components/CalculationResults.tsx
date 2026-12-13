@@ -149,27 +149,27 @@ export default function CalculationResults({
                         </div>
 
                         {salesTaxEnabled && (
-                            <>
-                                <div className="result-row">
-                                    <span>Original Sales Tax</span>
+                            <div className="result-row">
+                                <span>Before-Tax Subtotal</span>
 
-                                    <span>
-                                        {formatCurrency(
-                                            result.originalSalesTax
-                                        )}
-                                    </span>
-                                </div>
+                                <span>
+                                    {formatCurrency(
+                                        result.originalSubtotal
+                                    )}
+                                </span>
+                            </div>
+                        )}
 
-                                <div className="result-row">
-                                    <span>Before-Tax Subtotal</span>
+                        {discountEnabled && result.discountAmount > 0 && (
+                            <div className="result-row discount-savings">
+                                <span>Discount Amount</span>
 
-                                    <span>
-                                        {formatCurrency(
-                                            result.originalSubtotal
-                                        )}
-                                    </span>
-                                </div>
-                            </>
+                                <span>
+                                    −{formatCurrency(
+                                        result.discountAmount
+                                    )}
+                                </span>
+                            </div>
                         )}
 
                         {discountEnabled && (
@@ -208,13 +208,15 @@ export default function CalculationResults({
                             </div>
                         )}
 
-                        <div className="result-row tip-basis">
-                            <span>Amount Subject to Tip</span>
+                        {tipPercentage > 0 && (
+                            <div className="result-row tip-basis">
+                                <span>Amount Subject to Tip</span>
 
-                            <span>
-                                {formatCurrency(result.tipBasis)}
-                            </span>
-                        </div>
+                                <span>
+                                    {formatCurrency(result.tipBasis)}
+                                </span>
+                            </div>
+                        )}
                     </div>
                 </details>
             )}
