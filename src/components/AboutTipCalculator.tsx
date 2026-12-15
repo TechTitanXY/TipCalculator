@@ -5,13 +5,14 @@ export default function AboutTipCalculator() {
 
             <p>
                 Tip &amp; Bill Split Calculator is a free online
-                restaurant tip calculator with discount and sales
-                tax adjustments. Calculate tips before or after
-                discounts, include or exclude sales tax when
-                calculating tips, and split restaurant bills
-                accurately between multiple people. Choose any
-                whole-number tip percentage from 10% through 25%,
-                or enter your own custom percentage.
+                tip, discount, sales tax, and bill splitting
+                calculator for restaurants, retail purchases,
+                haircuts, and other services. Calculate tips before
+                or after discounts and include or exclude sales tax
+                when calculating tips. Choose any whole-number tip
+                percentage from 10% through 25%, or enter your own
+                custom percentage, including 0% for purchases where
+                no tip is needed.
             </p>
 
             <p>
@@ -20,31 +21,36 @@ export default function AboutTipCalculator() {
                 restaurant offer, this calculator helps you
                 determine your adjusted bill, tip, and total
                 payment. Enter discounts and sales tax as either
-                percentages or fixed dollar amounts, and customize
-                your tip calculation to suit your preferences.
+                percentages or fixed dollar amounts. Leave sales
+                tax unchecked when no tax applies, account for tax
+                already included in your bill, or add sales tax to
+                a before-tax purchase amount.
             </p>
 
             <p>
-                Calculate your estimated final payment before
-                a discount has been applied to your restaurant
-                check. Split the total bill evenly between
-                multiple people, with automatic penny
-                adjustments to ensure that individual payments
-                add up to the correct total.
+                Estimate your final payment before checkout or
+                before a discount has been applied to your bill.
+                Discount Savings includes the purchase discount
+                and any resulting reduction in sales tax, but
+                excludes changes in the tip. Split the total bill
+                evenly between multiple people, with automatic
+                penny adjustments to ensure that individual
+                payments add up to the correct total.
             </p>
 
             <p>
                 Your preferred tip percentage, discount
-                percentage, sales tax percentage, and other
-                calculation preferences are remembered locally
+                percentage, sales tax percentage, sales tax
+                treatment, and other calculation preferences
+                are remembered locally
                 in your browser for convenient future use.
                 No registration or installation is required.
             </p>
 
             <p>
-                Actual restaurant charges may vary depending
-                on discount eligibility, sales tax treatment,
-                and restaurant rounding practices.
+                Actual charges may vary depending on discount
+                eligibility, sales tax rules, and merchant
+                rounding practices.
             </p>
 
             <p className="copyright">

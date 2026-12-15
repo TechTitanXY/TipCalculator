@@ -1,9 +1,10 @@
-import type { CalculatorResult } from "../utils/calculations";
+import type { CalculatorResult, SalesTaxTreatment } from "../utils/calculations";
 
 interface CalculationResultsProps {
     result: CalculatorResult;
     discountEnabled: boolean;
     salesTaxEnabled: boolean;
+    salesTaxTreatment: SalesTaxTreatment;
     tipPercentage: number;
 }
 
@@ -20,8 +21,12 @@ export default function CalculationResults({
     result,
     discountEnabled,
     salesTaxEnabled,
+    salesTaxTreatment,
     tipPercentage
 }: CalculationResultsProps) {
+    const addingSalesTax =
+        salesTaxEnabled && salesTaxTreatment === "add";
+
     const extraCentCount =
         result.extraCentPerPersonCount;
 
@@ -47,7 +52,7 @@ export default function CalculationResults({
 
                         <span>
                             −{formatCurrency(
-                                result.discountAmount
+                                result.discountSavings
                             )}
                         </span>
                     </div>
@@ -148,7 +153,7 @@ export default function CalculationResults({
                             </span>
                         </div>
 
-                        {salesTaxEnabled && (
+                        {salesTaxEnabled && !addingSalesTax && (
                             <div className="result-row">
                                 <span>Before-Tax Subtotal</span>
 
@@ -184,9 +189,13 @@ export default function CalculationResults({
                             </div>
                         )}
 
-                        {salesTaxEnabled && discountEnabled && (
+                        {salesTaxEnabled && (discountEnabled || addingSalesTax) && (
                             <div className="result-row">
-                                <span>Adjusted Sales Tax</span>
+                                <span>
+                                    {discountEnabled
+                                        ? "Adjusted Sales Tax"
+                                        : "Sales Tax"}
+                                </span>
 
                                 <span>
                                     {formatCurrency(
@@ -196,7 +205,7 @@ export default function CalculationResults({
                             </div>
                         )}
 
-                        {discountEnabled && (
+                        {(discountEnabled || addingSalesTax) && (
                             <div className="result-row adjusted-bill">
                                 <span>Adjusted Bill Amount</span>
 

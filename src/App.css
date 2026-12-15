@@ -241,6 +241,66 @@
     }
 
 /* ========================================
+   Sales tax treatment
+   ======================================== */
+
+.sales-tax-treatment {
+    min-width: 0;
+    margin: 8px 0 0;
+    padding: 0 0 0 29px;
+    border: 0;
+}
+
+    .sales-tax-treatment legend {
+        padding: 0;
+        margin-bottom: 4px;
+        color: var(--muted-color);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+.sales-tax-treatment-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 36px;
+    padding: 7px 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .sales-tax-treatment-option span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+.tip-calculator-app .sales-tax-treatment-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+    .tip-calculator-app .sales-tax-treatment-option input[type="radio"]:focus-visible {
+        outline: 3px solid var(--primary-color);
+        outline-offset: 3px;
+    }
+
+@media (max-width: 799px) {
+    .sales-tax-treatment {
+        margin-top: 4px;
+        padding-left: 0;
+    }
+
+    .sales-tax-treatment-option {
+        min-height: 36px;
+        padding: 6px 0;
+    }
+}
+
+/* ========================================
    Tip percentage and preferences
    ======================================== */
 

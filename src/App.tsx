@@ -8,7 +8,7 @@ import CalculationResults from "./components/CalculationResults";
 import AboutTipCalculator from "./components/AboutTipCalculator";
 
 import { calculateBill } from "./utils/calculations";
-import type { AmountMode } from "./utils/calculations";
+import type { AmountMode, SalesTaxTreatment } from "./utils/calculations";
 
 import "./App.css";
 
@@ -22,6 +22,7 @@ interface Preferences {
     discountPercentage: string;
 
     salesTaxEnabled: boolean;
+    salesTaxTreatment: SalesTaxTreatment;
     salesTaxMode: AmountMode;
     salesTaxPercentage: string;
 
@@ -38,6 +39,7 @@ const defaultPreferences: Preferences = {
     discountPercentage: "",
 
     salesTaxEnabled: false,
+    salesTaxTreatment: "included",
     salesTaxMode: "percent",
     salesTaxPercentage: "",
 
@@ -50,6 +52,10 @@ const defaultPreferences: Preferences = {
 
 function isAmountMode(value: unknown): value is AmountMode {
     return value === "percent" || value === "dollar";
+}
+
+function isSalesTaxTreatment(value: unknown): value is SalesTaxTreatment {
+    return value === "included" || value === "add";
 }
 
 function isSelectedTip(value: unknown): value is string {
@@ -129,6 +135,11 @@ function loadPreferences(): Preferences {
                 typeof saved.salesTaxEnabled === "boolean"
                     ? saved.salesTaxEnabled
                     : defaultPreferences.salesTaxEnabled,
+
+            salesTaxTreatment:
+                isSalesTaxTreatment(saved.salesTaxTreatment)
+                    ? saved.salesTaxTreatment
+                    : defaultPreferences.salesTaxTreatment,
 
             salesTaxMode:
                 isAmountMode(saved.salesTaxMode)
@@ -321,10 +332,19 @@ function App() {
     } else if (
         preferences.salesTaxEnabled &&
         preferences.salesTaxMode === "dollar" &&
+        preferences.salesTaxTreatment === "included" &&
         toNumber(salesTaxValue) > toNumber(billAmount)
     ) {
         validationMessage =
             "Sales tax cannot exceed the bill amount.";
+    } else if (
+        preferences.salesTaxEnabled &&
+        preferences.salesTaxMode === "dollar" &&
+        preferences.salesTaxTreatment === "add" &&
+        toNumber(salesTaxValue) > maxTotalAmount
+    ) {
+        validationMessage =
+            "Sales tax amount is too large.";
     } else if (
         preferences.selectedTip === "custom" &&
         !isValidAmount(preferences.customTip)
@@ -345,6 +365,7 @@ function App() {
             discountValue: toNumber(discountValue),
 
             salesTaxEnabled: preferences.salesTaxEnabled,
+            salesTaxTreatment: preferences.salesTaxTreatment,
             salesTaxMode: preferences.salesTaxMode,
             salesTaxValue: toNumber(salesTaxValue),
 
@@ -472,6 +493,9 @@ function App() {
                             enabled={
                                 preferences.salesTaxEnabled
                             }
+                            treatment={
+                                preferences.salesTaxTreatment
+                            }
                             mode={
                                 preferences.salesTaxMode
                             }
@@ -479,6 +503,12 @@ function App() {
                             onEnabledChange={(value) =>
                                 updatePreference(
                                     "salesTaxEnabled",
+                                    value
+                                )
+                            }
+                            onTreatmentChange={(value) =>
+                                updatePreference(
+                                    "salesTaxTreatment",
                                     value
                                 )
                             }
@@ -590,6 +620,9 @@ function App() {
                                 }
                                 salesTaxEnabled={
                                     preferences.salesTaxEnabled
+                                }
+                                salesTaxTreatment={
+                                    preferences.salesTaxTreatment
                                 }
                                 tipPercentage={tipPercentage}
                             />

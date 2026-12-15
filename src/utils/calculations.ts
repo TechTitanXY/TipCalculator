@@ -1,4 +1,5 @@
 export type AmountMode = "percent" | "dollar";
+export type SalesTaxTreatment = "included" | "add";
 
 export interface CalculatorInput {
     billAmount: number;
@@ -8,6 +9,7 @@ export interface CalculatorInput {
     discountValue: number;
 
     salesTaxEnabled: boolean;
+    salesTaxTreatment?: SalesTaxTreatment;
     salesTaxMode: AmountMode;
     salesTaxValue: number;
 
@@ -26,6 +28,7 @@ export interface CalculatorResult {
     originalSalesTax: number;
 
     discountAmount: number;
+    discountSavings: number;
     discountedSubtotal: number;
 
     adjustedSalesTax: number;
@@ -70,8 +73,12 @@ export function calculateBill(
         Math.floor(nonNegative(input.numberOfPeople))
     );
 
-    // 1. Extract original sales tax.
+    // 1. Determine the original subtotal and sales tax.
 
+    const salesTaxTreatment =
+        input.salesTaxTreatment ?? "included";
+
+    let originalSubtotal = originalBillAmount;
     let originalSalesTax = 0;
     let salesTaxRate = 0;
 
@@ -82,33 +89,39 @@ export function calculateBill(
         if (input.salesTaxMode === "percent") {
             salesTaxRate = taxValue / 100;
 
-            const beforeTaxAmount = roundCents(
-                originalBillAmount / (1 + salesTaxRate)
-            );
+            if (salesTaxTreatment === "add") {
+                originalSalesTax = roundCents(
+                    originalSubtotal * salesTaxRate
+                );
+            } else {
+                originalSubtotal = roundCents(
+                    originalBillAmount / (1 + salesTaxRate)
+                );
 
-            originalSalesTax =
-                originalBillAmount - beforeTaxAmount;
+                originalSalesTax =
+                    originalBillAmount - originalSubtotal;
+            }
         } else {
-            originalSalesTax = Math.min(
-                originalBillAmount,
-                toCents(taxValue)
-            );
+            if (salesTaxTreatment === "add") {
+                originalSalesTax = toCents(taxValue);
+            } else {
+                originalSalesTax = Math.min(
+                    originalBillAmount,
+                    toCents(taxValue)
+                );
+
+                originalSubtotal =
+                    originalBillAmount - originalSalesTax;
+            }
+
+            // A fixed-dollar tax represents the tax before discount.
+            // Derive its equivalent rate from the original subtotal.
+
+            if (originalSubtotal > 0) {
+                salesTaxRate =
+                    originalSalesTax / originalSubtotal;
+            }
         }
-    }
-
-    const originalSubtotal =
-        originalBillAmount - originalSalesTax;
-
-    // Derive the tax rate when tax was entered
-    // as a fixed dollar amount.
-
-    if (
-        input.salesTaxEnabled &&
-        input.salesTaxMode === "dollar" &&
-        originalSubtotal > 0
-    ) {
-        salesTaxRate =
-            originalSalesTax / originalSubtotal;
     }
 
     // 2. Calculate discount.
@@ -156,6 +169,12 @@ export function calculateBill(
 
     const adjustedBillAmount =
         discountedSubtotal + adjustedSalesTax;
+
+    // Discount savings include the reduction in sales tax,
+    // but exclude any change in the discretionary tip.
+
+    const discountSavings =
+        discountAmount + originalSalesTax - adjustedSalesTax;
 
     // 4. Determine the amount to be tipped.
 
@@ -205,6 +224,9 @@ export function calculateBill(
 
         discountAmount:
             fromCents(discountAmount),
+
+        discountSavings:
+            fromCents(discountSavings),
 
         discountedSubtotal:
             fromCents(discountedSubtotal),
